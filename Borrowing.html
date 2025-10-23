@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brgy. Lending System Dashboard</title>
+    <link rel="stylesheet" href="Borrowing.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <div class="sidebar">
+            <div class="logo">
+                <img src="C:\Users\ACER\OneDrive\Desktop\JhazFile\SIA Project\logo.png" alt="City Logo">
+            </div>
+            <nav class="nav-menu">
+                <ul>
+                    <li class="active" data-content="dashboard"><a href="#"><i class="fas fa-chart-line"></i> DASHBOARD</a></li>
+                    <li data-content="new-borrowing"><a href="#"><i class="fas fa-plus"></i> NEW BORROWING</a></li>
+                    <li data-content="return"><a href="#"><i class="fas fa-undo"></i> RETURN</a></li>
+                    <li data-content="residents"><a href="#"><i class="fas fa-users"></i> RESIDENTS</a></li>
+                    <li data-content="items"><a href="#"><i class="fas fa-box"></i> ITEMS</a></li>
+                    <li data-content="transaction"><a href="#"><i class="fas fa-exchange-alt"></i> TRANSACTION</a></li>
+                    <li data-content="reports"><a href="#"><i class="fas fa-file-alt"></i> REPORTS</a></li>
+                </ul>
+            </nav>
+        </div>
+        <div class="main-content">
+            <header class="header">
+                <div class="admin-profile">
+                    <i class="fas fa-user-circle"></i>
+                    <span>Admin</span>
+                    <i class="fas fa-caret-down"></i>
+                </div>
+            </header>
+            
+            <div id="content-area">
+                
+                <div class="dashboard-body active-view" id="dashboard">
+                    <h1>WELCOME ADMINISTRATOR!</h1>
+
+                    <section class="dashboard-stats">
+                        <h2>DASHBOARD</h2>
+                        <div class="stats-grid">
+                            <div class="stat-card">
+                                <h3>Items Available</h3>
+                                <p>550</p>
+                            </div>
+                            <div class="stat-card">
+                                <h3>Items Borrowed</h3>
+                                <p>45</p>
+                            </div>
+                            <div class="stat-card">
+                                <h3>Overdue</h3>
+                                <p>1</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="quick-actions">
+                        <h2>Quick Actions</h2>
+                        <div class="actions-grid">
+                            <button class="action-button">
+                                <i class="fas fa-plus-circle"></i>
+                                New Borrowing
+                            </button>
+                            <button class="action-button">
+                                <i class="fas fa-arrow-left"></i>
+                                Return Item
+                            </button>
+                            <button class="action-button">
+                                <i class="fas fa-user-friends"></i>
+                                Residents
+                            </button>
+                            <button class="action-button">
+                                <i class="fas fa-boxes"></i>
+                                Items Available
+                            </button>
+                        </div>
+                    </section>
+                </div>
+                
+                <div class="dashboard-body" id="new-borrowing">
+                    <h1>NEW BORROWING TRANSACTION</h1>
+
+                    <section class="borrower-details-section">
+                        <h2>BORROWER DETAILS</h2>
+                        <div class="form-container">
+                            <div class="input-group">
+                                <label for="resident-id">Resident ID / Name:</label>
+                                <input type="text" id="resident-id" placeholder="Enter ID or Full Name">
+                                <button class="search-button"><i class="fas fa-search"></i> Search</button>
+                            </div>
+                            
+                            <div class="resident-info-card">
+                                <h3>Resident Information</h3>
+                                <p><strong>Name:</strong> [Found Resident Name]</p>
+                                <p><strong>Address:</strong> [Resident Address]</p>
+                                <p><strong>Status:</strong> <span class="status-ok">No Overdue Items</span></p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="item-selection-section">
+                        <h2>ITEM SELECTION</h2>
+                        <div class="item-selection-flex">
+                            <div class="input-group item-search">
+                                <label for="item-search">Item Name / Tag:</label>
+                                <input type="text" id="item-search" placeholder="Search for item (e.g., Tent, Chair, etc.)">
+                                <button class="search-button"><i class="fas fa-search"></i> Search</button>
+                            </div>
+
+                            <div class="input-group item-qty">
+                                <label for="quantity">Quantity:</label>
+                                <input type="number" id="quantity" value="1" min="1" max="10">
+                            </div>
+
+                            <div class="input-group">
+                                <label for="return-date">Expected Return Date:</label>
+                                <input type="date" id="return-date" required>
+                            </div>
+
+                            <button class="add-item-button"><i class="fas fa-cart-plus"></i> Add to List</button>
+                        </div>
+
+                        <h3>Items to Borrow</h3>
+                        <table class="item-list-table">
+                            <thead>
+                                <tr>
+                                    <th>Item Name</th>
+                                    <th>Qty</th>
+                                    <th>Date to Return</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Tent (Large)</td>
+                                    <td>1</td>
+                                    <td>2025-11-01</td>
+                                    <td><button class="remove-btn"><i class="fas fa-trash"></i></button></td>
+                                </tr>
+                            </tbody>
+                            <tfoot>
+                                <tr>
+                                    <td colspan="4" class="total-items">Total Items: 1</td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </section>
+
+                    <section class="transaction-summary-section">
+                        <h2>TRANSACTION SUMMARY</h2>
+                        <div class="summary-details">
+                            <p><strong>Borrower:</strong> [Found Resident Name]</p>
+                            <p><strong>Number of Items:</strong> 1</p>
+                            <p><strong>Date Borrowed:</strong> October 23, 2025</p>
+                        </div>
+                        <button class="submit-transaction-button"><i class="fas fa-check-circle"></i> COMPLETE TRANSACTION</button>
+                    </section>
+                </div>
+                
+                </div>
+        </div>
+    </div>
+    
+    <script>
+        document.querySelectorAll('.nav-menu li').forEach(item => {
+            item.addEventListener('click', event => {
+                const targetId = item.getAttribute('data-content');
+                
+                // Remove active from all menu items
+                document.querySelectorAll('.nav-menu li').forEach(li => li.classList.remove('active'));
+                
+                // Add active to the clicked item
+                item.classList.add('active');
+
+                // Hide all content views
+                document.querySelectorAll('.dashboard-body').forEach(view => view.style.display = 'none');
+
+                // Show the target view
+                const targetView = document.getElementById(targetId);
+                if (targetView) {
+                    targetView.style.display = 'block';
+                }
+            });
+        });
+
+        // Set default view (Dashboard)
+        document.getElementById('dashboard').style.display = 'block';
+    </script>
+</body>
+</html>

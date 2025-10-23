@@ -1,0 +1,409 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap');
+
+:root {
+    /* Kulay base sa design mo */
+    --sidebar-bg: #E8A87C; 
+    --header-bg: #FFFFFF;
+    --main-bg: #fdf5e6; /* Light Cream/Off-white background */
+    --text-color: #333;
+    --highlight-color: #C66B38; /* Orange highlight color */
+    --card-bg: #FFFFFF;
+    --button-bg: #FFFFFF;
+    --border-color: #ddd;
+    --shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Roboto', sans-serif;
+}
+
+body {
+    background-color: var(--main-bg);
+    color: var(--text-color);
+    line-height: 1.6;
+}
+
+.container {
+    display: flex;
+    min-height: 100vh; /* Buong taas ng screen */
+}
+
+/* -------------------- SIDEBAR STYLING -------------------- */
+.sidebar {
+    width: 230px; /* Reduced width */
+    background-color: var(--sidebar-bg);
+    padding: 20px 0; /* Adjusted padding */
+    display: flex;
+    flex-direction: column;
+    box-shadow: var(--shadow);
+}
+
+.sidebar .logo {
+    text-align: center;
+    margin-bottom: 40px;
+    padding: 0 20px;
+}
+
+.sidebar .logo img {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid white;
+}
+
+.nav-menu ul {
+    list-style: none;
+}
+
+.nav-menu li {
+    margin-bottom: 0; 
+}
+
+.nav-menu a {
+    display: flex;
+    align-items: center;
+    padding: 12px 20px; /* Aligned with logo padding */
+    color: white;
+    text-decoration: none;
+    font-size: 1.1em;
+    font-weight: 500;
+    border-radius: 0; /* Square edges */
+    transition: background-color 0.3s ease;
+}
+
+.nav-menu a i {
+    margin-right: 15px;
+    font-size: 1.2em;
+    color: inherit;
+}
+
+/* Active Menu Item Styling */
+.nav-menu li.active a {
+    background-color: var(--main-bg); /* Cream background */
+    color: var(--text-color); /* Dark text */
+    font-weight: 700;
+}
+
+.nav-menu a:hover {
+    background-color: var(--highlight-color);
+}
+
+/* -------------------- MAIN CONTENT STYLING -------------------- */
+.main-content {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Header Styling */
+.header {
+    background-color: var(--main-bg); /* Use main-bg or white */
+    padding: 15px 30px;
+    /* Aligned to left */
+    display: flex;
+    justify-content: flex-start; 
+    align-items: center;
+    box-shadow: none;
+    border-bottom: none;
+}
+
+.admin-profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.1em;
+    font-weight: 500;
+    color: var(--text-color);
+}
+
+.admin-profile i:first-child,
+.admin-profile i:last-child {
+    font-size: 1.8em;
+    color: #242124; /* Black icons */
+}
+
+/* -------------------- DASHBOARD BODY STYLING -------------------- */
+.dashboard-body {
+    padding: 30px;
+    flex-grow: 1;
+    /* Para maging default hidden ang views, gagamitin ang JS. */
+    display: none; 
+}
+
+.dashboard-body.active-view {
+    display: block; 
+}
+
+.dashboard-body h1 {
+    font-size: 2em;
+    margin-bottom: 30px;
+    color: #555;
+    text-transform: uppercase;
+}
+
+.dashboard-stats,
+.quick-actions {
+    margin-bottom: 40px;
+}
+
+.dashboard-stats h2,
+.quick-actions h2 {
+    font-size: 1.5em;
+    margin-bottom: 20px;
+    color: #333;
+    border-bottom: 1px solid #ccc;
+    padding-bottom: 10px;
+}
+
+/* Stats Grid */
+.stats-grid {
+    display: grid;
+    /* Limited width, center-aligned as requested */
+    grid-template-columns: repeat(3, minmax(180px, 220px));
+    gap: 20px;
+    justify-content: center;
+}
+
+.stat-card {
+    background-color: var(--card-bg);
+    /* Reduced padding for shorter height */
+    padding: 10px 20px; 
+    border-radius: 8px;
+    box-shadow: var(--shadow);
+    text-align: center;
+    transition: transform 0.2s ease-in-out;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+}
+
+.stat-card h3 {
+    font-size: 1em; 
+    color: #777;
+    margin-bottom: 5px;
+}
+
+.stat-card p {
+    font-size: 2.5em; 
+    font-weight: 700;
+    color: var(--text-color);
+}
+
+/* Quick Actions Grid */
+.actions-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    /* Added column-gap and row-gap for control */
+    column-gap: 40px;
+    row-gap: 20px;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.action-button {
+    background-color: var(--button-bg);
+    border: 1px solid var(--border-color);
+    /* Reduced padding for shorter height */
+    padding: 12px 15px; 
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85em; 
+    font-weight: 500;
+    color: var(--text-color);
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+    box-shadow: var(--shadow);
+}
+
+.action-button:hover {
+    background-color: #ffdab9;
+    transform: translateY(-3px);
+    border-color: var(--highlight-color);
+}
+
+.action-button i {
+    font-size: 2.2em; /* Reduced icon size */
+    margin-bottom: 5px; 
+    color: var(--highlight-color);
+}
+
+
+/* -------------------- NEW BORROWING STYLING -------------------- */
+
+.borrower-details-section,
+.item-selection-section,
+.transaction-summary-section {
+    margin-bottom: 40px;
+    padding: 20px;
+    background-color: var(--card-bg); 
+    border-radius: 8px;
+    box-shadow: var(--shadow);
+}
+
+.borrower-details-section h2,
+.item-selection-section h2,
+.transaction-summary-section h2 {
+    color: var(--highlight-color); 
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+    font-size: 1.4em;
+}
+
+.form-container {
+    display: flex;
+    gap: 30px;
+    align-items: flex-start;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 15px;
+}
+
+.input-group label {
+    font-weight: 500;
+    color: #555;
+    margin-bottom: 5px;
+}
+
+.input-group input[type="text"],
+.input-group input[type="number"],
+.input-group input[type="date"] {
+    padding: 8px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    font-size: 1em;
+}
+
+.search-button {
+    background-color: var(--highlight-color);
+    color: white;
+    border: none;
+    padding: 9px 15px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 500;
+    margin-top: 10px; 
+}
+
+/* Resident Info Card Styling */
+.resident-info-card {
+    padding: 15px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background-color: var(--main-bg); 
+    flex-grow: 1;
+    max-width: 300px;
+}
+
+.resident-info-card h3 {
+    margin-top: 0;
+    font-size: 1.1em;
+    color: var(--text-color);
+    border-bottom: 1px solid #ccc;
+    padding-bottom: 5px;
+    margin-bottom: 10px;
+}
+
+.status-ok {
+    color: green;
+    font-weight: 700;
+}
+
+/* Item Selection Section */
+.item-selection-flex {
+    display: flex;
+    gap: 20px;
+    align-items: flex-end; 
+    margin-bottom: 30px;
+}
+
+.item-search {
+    flex-grow: 1; 
+}
+
+.item-qty {
+    width: 100px;
+}
+
+.add-item-button {
+    background-color: #66BB6A; 
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Table Styling */
+.item-list-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    font-size: 1em;
+}
+
+.item-list-table th, .item-list-table td {
+    padding: 10px 15px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+}
+
+.item-list-table thead th {
+    background-color: var(--sidebar-bg);
+    color: white;
+    font-weight: 500;
+}
+
+.remove-btn {
+    background: none;
+    border: none;
+    color: #D32F2F; 
+    cursor: pointer;
+    font-size: 1.1em;
+}
+
+.total-items {
+    text-align: right !important;
+    font-weight: 700;
+    padding-top: 15px !important;
+    border-top: 2px solid var(--border-color);
+}
+
+/* Transaction Summary */
+.summary-details p {
+    margin-bottom: 8px;
+    font-size: 1.1em;
+}
+
+.submit-transaction-button {
+    width: 100%;
+    background-color: var(--highlight-color);
+    color: white;
+    border: none;
+    padding: 15px;
+    border-radius: 8px;
+    font-size: 1.2em;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: background-color 0.3s;
+}
+
+.submit-transaction-button:hover {
+    background-color: #A95D34; 
+}

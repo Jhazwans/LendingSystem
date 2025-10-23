@@ -1,0 +1,218 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap');
+
+:root {
+    --sidebar-bg: #E8A87C;
+    --header-bg: #FFFFFF;
+    --main-bg: #fdf5e6;
+    --text-color: #333;
+    --highlight-color: #C66B38; /* A darker orange for active/hover */
+    --card-bg: #FFFFFF;
+    --button-bg: #FFFFFF;
+    --border-color: #ddd;
+    --shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Roboto', sans-serif;
+}
+
+body {
+    background-color: var(--main-bg);
+    color: var(--text-color);
+    line-height: 0.5;
+}
+
+.container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Sidebar Styling */
+.sidebar {
+    width: 230px;
+    background-color: var(--sidebar-bg);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: var(--shadow);
+}
+
+.sidebar .logo {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.sidebar .logo img {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid white;
+}
+
+.nav-menu ul {
+    list-style: none;
+}
+
+.nav-menu li {
+    margin-bottom: 10px;
+}
+
+.nav-menu a {
+    display: flex;
+    align-items: center;
+    padding: 15px 15px;
+    color: white;
+    text-decoration: none;
+    font-size: 1.1em;
+    font-weight: 500;
+    border-radius: 5px;
+    transition: background-color 0.3s ease;
+}
+
+.nav-menu a i {
+    margin-right: 15px;
+    font-size: 1.2em;
+}
+
+.nav-menu li.active a,
+.nav-menu a:hover {
+    background-color: var(--highlight-color);
+}
+
+/* Main Content Styling */
+.main-content {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Header Styling */
+.header {
+    background-color: var(--sidebar-bg);
+    padding: 15px 30px;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    box-shadow: var(--shadow);
+}
+
+.admin-profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.1em;
+    font-weight: 500;
+    color: var(--text-color);
+}
+
+.admin-profile i:first-child {
+    font-size: 1.8em;
+    color: #242124;
+}
+.admin-profile i:last-child {
+    color: #242124;
+}
+
+/* Dashboard Body Styling */
+.dashboard-body {
+    padding: 30px;
+    flex-grow: 1;
+}
+
+.dashboard-body h1 {
+    font-size: 1.7em;
+    margin-bottom: 50px;
+    color: #3a3939;
+    text-transform: uppercase;
+}
+
+.dashboard-stats,
+.quick-actions {
+    margin-bottom: 50px;
+}
+
+.dashboard-stats h2,
+.quick-actions h2 {
+    font-size: 1.5em;
+    margin-bottom: 20px;
+    color: #666;
+    border-bottom: 2px solid var(--border-color);
+    padding-bottom: 10px;
+}
+
+/* Stats Grid */
+.stats-grid {
+    display: flex;
+    grid-template-columns: repeat(3, minmax(180px, 220px));
+    gap: 20px;
+}
+
+.stat-card {
+    background-color: var(--card-bg);
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: var(--shadow);
+    text-align: center;
+    transition: transform 0.2s ease-in-out;
+    width: 300px;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+}
+
+.stat-card h3 {
+    font-size: 1.1em;
+    color: #777;
+    margin-bottom: 10px;
+}
+
+.stat-card p {
+    font-size: 2em;
+    font-weight: 700;
+    color: var(--text-color);
+}
+
+/* Quick Actions Grid */
+.actions-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 90px; 
+    row-gap: 20px;
+    max-width: 900px; 
+    margin: 0 auto;
+}
+
+.action-button {
+    background-color: var(--button-bg);
+    border: 1px solid var(--border-color);
+    padding: 20px;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9em;
+    font-weight: 500;
+    color: var(--text-color);
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+    box-shadow: var(--shadow);
+}
+
+.action-button:hover {
+    background-color: #ffdab9;
+    transform: translateY(-3px);
+    border-color: var(--highlight-color);
+}
+
+.action-button i {
+    font-size: 2.5em;
+    margin-bottom: 10px;
+    color: var(--highlight-color);
+}
